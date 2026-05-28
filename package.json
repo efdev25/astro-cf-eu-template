@@ -1,0 +1,49 @@
+{
+  "name": "PROJECT_SLUG",
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev":             "astro build --watch",
+    "dev:worker":      "wrangler dev --remote --env staging",
+    "build":           "astro build",
+    "check":           "astro check && tsc --noEmit",
+    "lint":            "biome check src/",
+    "types":           "wrangler types",
+    "migrate":         "wrangler d1 migrations apply DB --remote --env staging",
+    "migrate:prod":    "wrangler d1 migrations apply DB --remote",
+    "test":            "vitest run",
+    "test:e2e":        "playwright test",
+    "sync-ai-context": "bash scripts/sync-ai-context.sh",
+    "analyze-site":    "node scripts/analyze-existing-site.mjs",
+    "generate-slugs":  "node scripts/generate-slugs.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "latest",
+    "@astrojs/react": "latest",
+    "@cloudflare/kumo": "latest",
+    "@hono/zod-validator": "latest",
+    "astro": "latest",
+    "drizzle-orm": "latest",
+    "drizzle-zod": "latest",
+    "hono": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "tailwindcss": "latest",
+    "@tailwindcss/vite": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "latest",
+    "@playwright/test": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "drizzle-kit": "latest",
+    "typescript": "latest",
+    "vitest": "latest",
+    "wrangler": "latest"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "sharp", "workerd"]
+  }
+}

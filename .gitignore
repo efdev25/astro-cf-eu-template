@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.wrangler/
+*.local
+.DS_Store
+.cache/

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageManager": "pnpm",
+  "schedule": ["before 9am on Monday"],
+  "major": { "automerge": false },
+  "minor": { "automerge": true },
+  "patch": { "automerge": true }
+}
